@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Creator Desk · Học Cùng Sơn – AI &amp; Công Nghệ</title>
+  <meta name="description" content="Sponsor Học Cùng Sơn, a Vietnamese YouTube channel on AI tools and tech tips for beginners. Media kit, prices, open weeks and an AI desk that answers brands instantly.">
+  <link rel="stylesheet" href="styles.css">
+  <script type="module" src="script.js"></script>
+  <script type="module" src="site.js"></script>
+</head>
+<body>
+  <header class="hero">
+    <div class="wrap">
+      <p class="eyebrow">Creator Desk · Open Agentic Web</p>
+      <h1 id="channel-name">Học Cùng Sơn – AI &amp; Công Nghệ</h1>
+      <p id="channel-niche" class="lead">AI tools, tech tips and self-improvement for Vietnamese beginners</p>
+      <p><a id="channel-link" href="https://www.youtube.com/@hoccungson_ai" rel="noopener">@hoccungson_ai</a></p>
+      <p class="hero-note">Brands: ask the desk below instead of waiting days for a reply. Your own AI agent can ask it too.</p>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section aria-labelledby="stats-heading">
+      <h2 id="stats-heading">Channel at a glance</h2>
+      <div class="cards">
+        <div class="card"><span class="num" id="stat-subs">–</span><span class="label">Subscribers</span></div>
+        <div class="card"><span class="num" id="stat-views">–</span><span class="label">Total views</span></div>
+        <div class="card"><span class="num" id="stat-avg">–</span><span class="label">Avg views / video</span></div>
+        <div class="card"><span class="num" id="stat-nonsub">–</span><span class="label">Watch time from non-subscribers</span></div>
+      </div>
+      <p id="stats-note"></p>
+      <p id="stats-asof" class="muted"></p>
+    </section>
+
+    <section aria-labelledby="audience-heading">
+      <h2 id="audience-heading">Audience</h2>
+      <ul id="audience" class="plain"></ul>
+    </section>
+
+    <section aria-labelledby="packages-heading">
+      <h2 id="packages-heading">Packages and prices</h2>
+      <table id="packages">
+        <thead><tr><th scope="col">Package</th><th scope="col">Price</th><th scope="col">How it is priced</th></tr></thead>
+        <tbody></tbody>
+      </table>
+    </section>
+
+    <section aria-labelledby="weeks-heading">
+      <h2 id="weeks-heading">Open weeks</h2>
+      <p class="muted">Lead time: <span id="lead-time"></span>. One sponsor per week.</p>
+      <ul id="weeks" class="weeks"></ul>
+    </section>
+
+    <section aria-labelledby="policy-heading" class="two-col">
+      <div>
+        <h2 id="policy-heading">Good fit</h2>
+        <ul id="accepts"></ul>
+      </div>
+      <div>
+        <h2>Not accepted</h2>
+        <ul id="refuses"></ul>
+      </div>
+      <div class="full">
+        <h3>Disclosure</h3>
+        <p id="disclosure"></p>
+        <h3>Creative control</h3>
+        <p id="creative-control"></p>
+      </div>
+    </section>
+
+    <section aria-labelledby="request-heading">
+      <h2 id="request-heading">Send a request</h2>
+      <form id="request-form" class="form">
+        <label>Brand name <input name="brandName" required maxlength="120"></label>
+        <label>Contact email <input name="brandEmail" type="email" required maxlength="200"></label>
+        <label>Category <select name="category" required></select></label>
+        <label>Package <select name="packageId" required></select></label>
+        <label>Week <select name="weekStart" required></select></label>
+        <label class="full">Product and goal <textarea name="message" rows="3" maxlength="1000"></textarea></label>
+        <button type="submit">Send the request</button>
+      </form>
+      <p id="request-result" class="result" role="status"></p>
+    </section>
+
+    <section id="assistant" class="assistant" aria-labelledby="assistant-heading">
+      <h2 id="assistant-heading">Ask the Creator Desk</h2>
+      <p>Ask about the audience, get a quote, find an open week, check if your brand fits, or send a request. English or Tiếng Việt.</p>
+      <p class="assistant-note">Your messages and this page's data go to the LLM provider you choose in the settings below. You confirm anything that cannot be undone before it happens.</p>
+      <p id="assistant-status" role="status">Connecting the assistant… If this message stays, the assistant could not load. You can still use the page directly.</p>
+      <div id="agent-app">
+        <div data-ns-slot="header"></div>
+        <div class="assistant-panels">
+          <div data-ns-slot="chat"></div>
+          <div data-ns-slot="agents"></div>
+        </div>
+        <div data-ns-slot="settings"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="wrap muted">
+    <p>Creator Desk is open source (MIT). Agent network: <a href="hoc_cung_son_desk.network.json">hoc_cung_son_desk.network.json</a> · <a href="agent-manifest.json">agent-manifest.json</a></p>
+  </footer>
+</body>
+</html>

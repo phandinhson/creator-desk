@@ -1,0 +1,5 @@
+.tools/
+_to_delete/
+node_modules/
+.DS_Store
+*.log

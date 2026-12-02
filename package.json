@@ -1,0 +1,18 @@
+{
+  "name": "creator-desk",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Open agentic websites for YouTube creators and the brands that sponsor them.",
+  "license": "MIT",
+  "type": "module",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "serve": "node tools/serve-all.mjs",
+    "sync": "node tools/sync-media-kit.mjs media-kit/hoc-cung-son.media-kit.json sites/hoc-cung-son && node tools/sync-media-kit.mjs media-kit/simply-scripture.media-kit.json sites/simply-scripture",
+    "build": "node tools/build-all.mjs",
+    "check": "node tools/build-all.mjs --check && node --test \"sites/*/tests/*.test.mjs\"",
+    "test": "node --test \"sites/*/tests/*.test.mjs\""
+  }
+}

@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Brand Desk · Find YouTube creators for your campaign</title>
+  <meta name="description" content="A brand's desk on the open agentic web: describe your product, keep your budget private, and let your assistant ask creators' desks for prices, open weeks and fit.">
+  <link rel="stylesheet" href="styles.css">
+  <script type="module" src="script.js"></script>
+  <script type="module" src="site.js"></script>
+</head>
+<body>
+  <header class="hero">
+    <div class="wrap">
+      <p class="eyebrow">Brand Desk · Open Agentic Web</p>
+      <h1>Find the right creator in minutes, not weeks</h1>
+      <p class="lead">Your assistant asks each creator's own desk for prices, open weeks and whether your product fits, after you agree on a card. Your budget never leaves this page.</p>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section aria-labelledby="brief-heading">
+      <h2 id="brief-heading">Your brief</h2>
+      <form id="brief-form" class="form">
+        <label>Product <input name="product" maxlength="200" placeholder="An AI note-taking app" required></label>
+        <label>Category <input name="category" maxlength="200" placeholder="AI tools"></label>
+        <label>Audience <input name="audience" maxlength="200" placeholder="Students and young professionals in Vietnam"></label>
+        <label>Month <input name="month" maxlength="40" placeholder="January 2027"></label>
+        <label class="private">Budget per video (USD), private
+          <input name="budget" type="number" min="0" step="1" placeholder="Stays in this page">
+          <span class="hint">Never sent to creators or to the AI. The assistant only learns whether each offer fits it.</span>
+        </label>
+        <button type="submit">Save the brief</button>
+      </form>
+      <p id="brief-status" role="status"></p>
+      <p id="budget-note" class="muted"></p>
+    </section>
+
+    <section aria-labelledby="creators-heading">
+      <h2 id="creators-heading">Creator desks your assistant can ask</h2>
+      <ul id="creators"></ul>
+    </section>
+
+    <section aria-labelledby="shortlist-heading">
+      <h2 id="shortlist-heading">Shortlist</h2>
+      <p id="shortlist-empty" class="muted">No offers yet. Ask the assistant below to check the creators.</p>
+      <table id="shortlist">
+        <thead><tr><th scope="col">Creator</th><th scope="col">Package</th><th scope="col">Price</th><th scope="col">Week</th><th scope="col">Per 1,000 views</th><th scope="col">Fit</th><th scope="col">In budget</th><th scope="col"><span class="sr-only">Actions</span></th></tr></thead>
+        <tbody></tbody>
+      </table>
+      <p id="best-value" class="best-note" role="status"></p>
+    </section>
+
+    <section id="assistant" class="assistant" aria-labelledby="assistant-heading">
+      <h2 id="assistant-heading">Ask your campaign assistant</h2>
+      <p>Describe your product. The assistant asks each creator's desk, after you agree on a card, puts their offers on your shortlist and ranks them.</p>
+      <p class="assistant-note">Your messages and this page's data go to the LLM provider you choose in the settings below. Each creator desk runs in this browser on your key and sees only the short request shown on its card.</p>
+      <p id="assistant-status" role="status">Connecting the assistant… If this message stays, the assistant could not load. You can still use the page directly.</p>
+      <div id="agent-app">
+        <div data-ns-slot="header"></div>
+        <div class="assistant-panels">
+          <div data-ns-slot="chat"></div>
+          <div data-ns-slot="agents"></div>
+        </div>
+        <div data-ns-slot="settings"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="wrap muted">
+    <p>Brand Desk is open source (MIT). Agent network: <a href="brand_desk.network.json">brand_desk.network.json</a> · <a href="agent-manifest.json">agent-manifest.json</a></p>
+  </footer>
+</body>
+</html>

@@ -1,0 +1,18 @@
+{
+  "protocol": "nsdeploy-link/v1",
+  "exports": [
+    {
+      "network": "simply_scripture_desk",
+      "front_man": "creator_desk_assistant",
+      "aliases": [
+        "simply_scripture_desk",
+        "creator_desk_assistant"
+      ],
+      "url": "simply_scripture_desk"
+    }
+  ],
+  "imports": [],
+  "link_updates": {
+    "mode": "browser-local"
+  }
+}

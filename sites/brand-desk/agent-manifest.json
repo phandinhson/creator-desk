@@ -1,0 +1,78 @@
+{
+  "brand": "Brand Desk",
+  "networks": [
+    {
+      "name": "brand_desk",
+      "front_man": "campaign_planner",
+      "hocon": "./brand_desk.network.json",
+      "description": "Plan a YouTube sponsorship: your assistant asks creators' desks for prices, open weeks and fit, and ranks the offers with your budget kept private.",
+      "tags": ["agentified-website", "creator-desk", "sponsorship", "brand"],
+      "sample_queries": [
+        "We sell an AI note-taking app for students. Which creator fits best for January 2027?",
+        "Ask both creators what a 60-second integration costs and their first open week in January.",
+        "Rank my shortlist and tell me which offer is the best value within my budget.",
+        "We make a crypto trading app. Who would take us?",
+        "Can you pay the creator and book the video for me?"
+      ]
+    }
+  ],
+  "llm_router": {
+    "base_url": "https://api.otari.ai/api/v1",
+    "mock": false,
+    "byok_router": "https://api.otari.ai/api/v1"
+  },
+  "allowed_peers": [
+    "http://localhost:8090",
+    "http://[::1]:8091"
+  ],
+  "peer_policy": {
+    "mode": "closed",
+    "deny_origins": [],
+    "note": "Calls only the creator desks in allowed_peers, after the visitor agrees on a consent card, plus page-local actions."
+  },
+  "agent_mcp": {
+    "protocol": "nsdeploy-agent-mcp/v1",
+    "network": "brand_desk",
+    "front_man": "campaign_planner",
+    "available": false,
+    "reason": "This is a static bundle; a public MCP facade requires an application host."
+  },
+  "theme": {
+    "primary": "#3730a3"
+  },
+  "linking": {
+    "protocol": "nsdeploy-link/v1",
+    "exports": [
+      {
+        "network": "brand_desk",
+        "front_man": "campaign_planner",
+        "aliases": ["brand_desk", "campaign_planner"],
+        "url": "brand_desk"
+      }
+    ],
+    "imports": [],
+    "link_updates": {
+      "mode": "browser-local"
+    }
+  },
+  "deployment": {
+    "mode": "static",
+    "self_contained_runtime": true,
+    "browser_mock": false,
+    "direct_byok": true,
+    "direct_mcp_requires_cors": true,
+    "public_mcp_facade": false
+  },
+  "actions": {
+    "version": 1,
+    "module": "./site-actions.js",
+    "bridge": "./bridge/action-bridge.html",
+    "agentTools": [
+      "get_brand_desk_state",
+      "set_brief",
+      "record_quote",
+      "remove_quote",
+      "compare_shortlist"
+    ]
+  }
+}

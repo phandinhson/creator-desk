@@ -1,0 +1,11 @@
+{
+  "networks": [
+    {
+      "name": "hoc_cung_son_desk"
+    }
+  ],
+  "actions": {
+    "version": 1,
+    "module": "./bridge-actions.js"
+  }
+}

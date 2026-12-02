@@ -1,0 +1,18 @@
+{
+  "protocol": "nsdeploy-link/v1",
+  "exports": [
+    {
+      "network": "brand_desk",
+      "front_man": "campaign_planner",
+      "aliases": [
+        "brand_desk",
+        "campaign_planner"
+      ],
+      "url": "brand_desk"
+    }
+  ],
+  "imports": [],
+  "link_updates": {
+    "mode": "browser-local"
+  }
+}

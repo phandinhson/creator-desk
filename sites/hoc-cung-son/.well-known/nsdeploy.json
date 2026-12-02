@@ -1,0 +1,18 @@
+{
+  "protocol": "nsdeploy-link/v1",
+  "exports": [
+    {
+      "network": "hoc_cung_son_desk",
+      "front_man": "creator_desk_assistant",
+      "aliases": [
+        "hoc_cung_son_desk",
+        "creator_desk_assistant"
+      ],
+      "url": "hoc_cung_son_desk"
+    }
+  ],
+  "imports": [],
+  "link_updates": {
+    "mode": "browser-local"
+  }
+}

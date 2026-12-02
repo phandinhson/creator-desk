@@ -1,0 +1,82 @@
+{
+  "brand": "Creator Desk · Simply Scripture",
+  "networks": [
+    {
+      "name": "simply_scripture_desk",
+      "front_man": "creator_desk_assistant",
+      "hocon": "./simply_scripture_desk.network.json",
+      "description": "Ask about the channel, audience, sponsorship prices and open weeks, check if your brand fits, and send a collaboration request.",
+      "tags": [
+        "agentified-website",
+        "creator-desk",
+        "sponsorship"
+      ],
+      "sample_queries": [
+        "Who watches Simply Scripture, and what does a 60-second integration cost?",
+        "Which weeks are still open in January?",
+        "We publish a large-print Bible for seniors. Is it a fit for a dedicated video in the week of 2026-12-28?",
+        "Send a request for a YouTube Short for Lamp Press, contact team@lamppress.example, in the first open week.",
+        "We make a crypto trading app. Can we sponsor a video?"
+      ]
+    }
+  ],
+  "llm_router": {
+    "base_url": "https://api.otari.ai/api/v1",
+    "mock": false,
+    "byok_router": "https://api.otari.ai/api/v1"
+  },
+  "allowed_peers": [],
+  "peer_policy": {
+    "mode": "closed",
+    "deny_origins": [],
+    "note": "Local agents and page-local actions only. Other sites may call this desk through its bridge."
+  },
+  "agent_mcp": {
+    "protocol": "nsdeploy-agent-mcp/v1",
+    "network": "simply_scripture_desk",
+    "front_man": "creator_desk_assistant",
+    "available": false,
+    "reason": "This is a static bundle; a public MCP facade requires an application host."
+  },
+  "theme": {
+    "primary": "#5b3a1e"
+  },
+  "linking": {
+    "protocol": "nsdeploy-link/v1",
+    "exports": [
+      {
+        "network": "simply_scripture_desk",
+        "front_man": "creator_desk_assistant",
+        "aliases": [
+          "simply_scripture_desk",
+          "creator_desk_assistant"
+        ],
+        "url": "simply_scripture_desk"
+      }
+    ],
+    "imports": [],
+    "link_updates": {
+      "mode": "browser-local"
+    }
+  },
+  "deployment": {
+    "mode": "static",
+    "self_contained_runtime": true,
+    "browser_mock": false,
+    "direct_byok": true,
+    "direct_mcp_requires_cors": true,
+    "public_mcp_facade": false
+  },
+  "actions": {
+    "version": 1,
+    "module": "./site-actions.js",
+    "bridge": "./bridge/action-bridge.html",
+    "agentTools": [
+      "get_creator_profile",
+      "quote_package",
+      "check_availability",
+      "check_brief",
+      "submit_collab_request"
+    ]
+  }
+}
