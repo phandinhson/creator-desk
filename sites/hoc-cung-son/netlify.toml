@@ -1,0 +1,4 @@
+# Static site: no build step. Paths are relative to this folder (the Netlify base directory).
+[build]
+  publish = "."
+  command = "echo 'static site, nothing to build'"
