@@ -122,17 +122,32 @@ export class BrandPage {
     }
     const budgetNote = document.querySelector("#budget-note");
     if (budgetNote) {
-      budgetNote.textContent = this.budget === null ? "No budget set." : "Budget set. It stays in this page.";
+      budgetNote.textContent = this.budget === null ? "No budget set yet." : "Budget saved in this page. The field is cleared so it stays off screen.";
     }
     const directory = document.querySelector("#creators");
     if (directory) {
       directory.replaceChildren(...this.creators.map((creator) => {
         const li = document.createElement("li");
+        const avatar = document.createElement("span");
+        avatar.className = "avatar";
+        avatar.setAttribute("aria-hidden", "true");
+        avatar.textContent = creator.name.split(/\s+/).slice(0, 2).map((word) => word[0]).join("").toUpperCase();
         const link = document.createElement("a");
         link.href = creator.page;
         link.textContent = creator.name;
         link.rel = "noopener";
-        li.append(link, document.createTextNode(` · ${creator.niche} · ${creator.language} · ${creator.audience}`));
+        const niche = document.createElement("span");
+        niche.className = "niche";
+        niche.textContent = creator.niche;
+        const tags = document.createElement("span");
+        tags.className = "tags";
+        for (const text of [creator.language, creator.audience]) {
+          const tag = document.createElement("span");
+          tag.className = "tag";
+          tag.textContent = text;
+          tags.append(tag);
+        }
+        li.append(avatar, link, niche, tags);
         return li;
       }));
     }
@@ -148,11 +163,11 @@ export class BrandPage {
         const cells = [
           row.creatorName,
           row.packageName,
-          `${row.price} ${row.currency}`,
+          `$${row.price}`,
           row.weekStart || "–",
-          row.costPer1000Views === null ? "–" : `${row.costPer1000Views} ${row.currency}`,
+          row.costPer1000Views === null ? "–" : `$${row.costPer1000Views.toFixed(2)}`,
           fitLabel[row.fit],
-          row.withinBudget === null ? "–" : (row.withinBudget ? "Yes" : "Over"),
+          row.withinBudget === null ? "No budget set" : (row.withinBudget ? "Fits" : "Over budget"),
         ];
         for (const text of cells) {
           const td = document.createElement("td");
@@ -162,7 +177,7 @@ export class BrandPage {
         const action = document.createElement("td");
         const open = document.createElement("a");
         open.href = row.creatorPage;
-        open.textContent = "Request on creator's page";
+        open.textContent = "Send request";
         open.rel = "noopener";
         const remove = document.createElement("button");
         remove.type = "button";
@@ -181,7 +196,7 @@ export class BrandPage {
     const best = document.querySelector("#best-value");
     if (best) {
       best.textContent = comparison.bestValue
-        ? `Best value: ${comparison.bestValue.creatorName}, ${comparison.bestValue.packageName}, ${comparison.bestValue.price} ${comparison.bestValue.currency}.`
+        ? `Best value: ${comparison.bestValue.creatorName}, ${comparison.bestValue.packageName}, $${comparison.bestValue.price}`
         : "";
     }
   }
@@ -198,8 +213,21 @@ export class BrandPage {
       const briefResult = this.setBrief(data);
       const budgetResult = this.setBudget(data.budget);
       form.elements.budget.value = "";
-      status.textContent = briefResult.ok && budgetResult.ok ? "Brief saved." : (briefResult.reason || budgetResult.reason);
+      status.textContent = briefResult.ok && budgetResult.ok ? "Brief saved. Ask the assistant to check the creators." : (briefResult.reason || budgetResult.reason);
     });
+    // Suggested prompts fill the chat box and send, as if the visitor typed them.
+    for (const chip of document.querySelectorAll(".suggest[data-prompt]")) {
+      chip.addEventListener("click", () => {
+        const input = document.querySelector("#ns-input");
+        const send = document.querySelector("#ns-send");
+        if (!input || !send) {
+          return;
+        }
+        input.value = chip.dataset.prompt;
+        input.focus();
+        send.click();
+      });
+    }
   }
 }
 

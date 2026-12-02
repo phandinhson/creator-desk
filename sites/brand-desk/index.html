@@ -3,72 +3,171 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Brand Desk · Find YouTube creators for your campaign</title>
-  <meta name="description" content="A brand's desk on the open agentic web: describe your product, keep your budget private, and let your assistant ask creators' desks for prices, open weeks and fit.">
+  <title>Brand Desk · Plan a YouTube sponsorship in minutes</title>
+  <meta name="description" content="Write one brief. Your assistant asks each creator's own desk for prices, open weeks and fit, then ranks the offers. Your budget never leaves the page.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Public+Sans:wght@400;500;600;700&display=swap">
   <link rel="stylesheet" href="styles.css">
   <script type="module" src="script.js"></script>
   <script type="module" src="site.js"></script>
 </head>
 <body>
-  <header class="hero">
-    <div class="wrap">
-      <p class="eyebrow">Brand Desk · Open Agentic Web</p>
-      <h1>Find the right creator in minutes, not weeks</h1>
-      <p class="lead">Your assistant asks each creator's own desk for prices, open weeks and whether your product fits, after you agree on a card. Your budget never leaves this page.</p>
+  <a class="skip" href="#workspace">Skip to the workspace</a>
+
+  <header class="topbar">
+    <div class="wrap topbar-inner">
+      <a class="logo" href="#top" aria-label="Brand Desk home">
+        <svg viewBox="0 0 32 32" width="28" height="28" aria-hidden="true"><rect x="2" y="2" width="28" height="28" rx="8" fill="var(--signal)"/><path d="M9 21V11h7a4 4 0 0 1 0 8h-3m3 0 5 2" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        <span>Brand Desk</span>
+      </a>
+      <nav aria-label="Main">
+        <a href="#how">How it works</a>
+        <a href="#creators-heading">Creators</a>
+        <a href="#shortlist-heading">Shortlist</a>
+        <a class="nav-cta" href="#workspace">Start a brief</a>
+      </nav>
     </div>
   </header>
 
-  <main class="wrap">
-    <section aria-labelledby="brief-heading">
-      <h2 id="brief-heading">Your brief</h2>
-      <form id="brief-form" class="form">
-        <label>Product <input name="product" maxlength="200" placeholder="An AI note-taking app" required></label>
-        <label>Category <input name="category" maxlength="200" placeholder="AI tools"></label>
-        <label>Audience <input name="audience" maxlength="200" placeholder="Students and young professionals in Vietnam"></label>
-        <label>Month <input name="month" maxlength="40" placeholder="January 2027"></label>
-        <label class="private">Budget per video (USD), private
-          <input name="budget" type="number" min="0" step="1" placeholder="Stays in this page">
-          <span class="hint">Never sent to creators or to the AI. The assistant only learns whether each offer fits it.</span>
-        </label>
-        <button type="submit">Save the brief</button>
-      </form>
-      <p id="brief-status" role="status"></p>
-      <p id="budget-note" class="muted"></p>
-    </section>
-
-    <section aria-labelledby="creators-heading">
-      <h2 id="creators-heading">Creator desks your assistant can ask</h2>
-      <ul id="creators"></ul>
-    </section>
-
-    <section aria-labelledby="shortlist-heading">
-      <h2 id="shortlist-heading">Shortlist</h2>
-      <p id="shortlist-empty" class="muted">No offers yet. Ask the assistant below to check the creators.</p>
-      <table id="shortlist">
-        <thead><tr><th scope="col">Creator</th><th scope="col">Package</th><th scope="col">Price</th><th scope="col">Week</th><th scope="col">Per 1,000 views</th><th scope="col">Fit</th><th scope="col">In budget</th><th scope="col"><span class="sr-only">Actions</span></th></tr></thead>
-        <tbody></tbody>
-      </table>
-      <p id="best-value" class="best-note" role="status"></p>
-    </section>
-
-    <section id="assistant" class="assistant" aria-labelledby="assistant-heading">
-      <h2 id="assistant-heading">Ask your campaign assistant</h2>
-      <p>Describe your product. The assistant asks each creator's desk, after you agree on a card, puts their offers on your shortlist and ranks them.</p>
-      <p class="assistant-note">Your messages and this page's data go to the LLM provider you choose in the settings below. Each creator desk runs in this browser on your key and sees only the short request shown on its card.</p>
-      <p id="assistant-status" role="status">Connecting the assistant… If this message stays, the assistant could not load. You can still use the page directly.</p>
-      <div id="agent-app">
-        <div data-ns-slot="header"></div>
-        <div class="assistant-panels">
-          <div data-ns-slot="chat"></div>
-          <div data-ns-slot="agents"></div>
+  <main id="top">
+    <section class="hero">
+      <div class="wrap hero-grid">
+        <div class="hero-copy">
+          <h1>Brief once.<br>Every creator&rsquo;s desk answers.</h1>
+          <p class="lead">Your assistant asks each YouTube creator&rsquo;s own AI desk for prices, open weeks and fit, after you approve every request. Offers land on one shortlist, ranked by code, not guesswork.</p>
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="#workspace">Start a brief</a>
+            <a class="btn btn-quiet" href="#how">See how it works</a>
+          </div>
+          <ul class="facts" aria-label="What you get">
+            <li><strong>Minutes</strong>, not a week of emails</li>
+            <li><strong>Private budget</strong>, never shared</li>
+            <li><strong>You approve</strong> every request</li>
+          </ul>
         </div>
-        <div data-ns-slot="settings"></div>
+
+        <figure class="relay" aria-label="How a request travels: your brief goes to each creator's desk, and the answers come back to your shortlist.">
+          <svg class="relay-lines" viewBox="0 0 520 380" preserveAspectRatio="none" aria-hidden="true">
+            <path id="route-a" d="M120 190 C 220 190, 250 80, 380 80"/>
+            <path id="route-b" d="M120 190 C 220 190, 250 300, 380 300"/>
+            <circle class="pulse" r="6"><animateMotion dur="3.2s" repeatCount="indefinite" keyPoints="0;1;0" keyTimes="0;0.5;1" calcMode="spline" keySplines=".5 0 .5 1;.5 0 .5 1"><mpath href="#route-a"/></animateMotion></circle>
+            <circle class="pulse pulse-b" r="6"><animateMotion dur="3.2s" begin="0.8s" repeatCount="indefinite" keyPoints="0;1;0" keyTimes="0;0.5;1" calcMode="spline" keySplines=".5 0 .5 1;.5 0 .5 1"><mpath href="#route-b"/></animateMotion></circle>
+          </svg>
+          <div class="node node-brand">
+            <span class="node-kind">Your brief</span>
+            <span class="node-title">AI note-taking app</span>
+            <span class="node-meta">January 2027</span>
+            <span class="lock" title="Budget stays here"><svg viewBox="0 0 16 16" width="12" height="12" aria-hidden="true"><path d="M4 7V5a4 4 0 0 1 8 0v2M3 7h10v7H3z" fill="none" stroke="currentColor" stroke-width="1.6"/></svg> Budget stays here</span>
+          </div>
+          <div class="node node-a">
+            <span class="node-kind">Creator desk</span>
+            <span class="node-title">Học Cùng Sơn</span>
+            <span class="node-meta"><b>$50</b> Short · open Jan 4</span>
+          </div>
+          <div class="node node-b">
+            <span class="node-kind">Creator desk</span>
+            <span class="node-title">Simply Scripture</span>
+            <span class="node-meta"><b>$40</b> Short · needs review</span>
+          </div>
+          <figcaption>Each desk runs in your browser and only sees the short request you approve.</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section id="workspace" class="workspace" aria-label="Workspace">
+      <div class="wrap workspace-grid">
+        <aside class="brief-card" aria-labelledby="brief-heading">
+          <h2 id="brief-heading">Your brief</h2>
+          <p class="card-sub">Fill this in once. The assistant reads it before asking anyone.</p>
+          <form id="brief-form" class="form">
+            <label class="field full">What do you sell?
+              <input name="product" maxlength="200" placeholder="An AI note-taking app for students" required>
+            </label>
+            <label class="field">Category
+              <input name="category" maxlength="200" placeholder="AI tools">
+            </label>
+            <label class="field">Month
+              <input name="month" maxlength="40" placeholder="January 2027">
+            </label>
+            <label class="field full">Who should see it?
+              <input name="audience" maxlength="200" placeholder="Students and young professionals in Vietnam">
+            </label>
+            <div class="vault full">
+              <label class="field">Budget per video, USD
+                <span class="money"><span aria-hidden="true">$</span><input name="budget" type="number" min="0" step="1" inputmode="numeric" placeholder="150"></span>
+              </label>
+              <p class="vault-note"><svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M4 7V5a4 4 0 0 1 8 0v2M3 7h10v7H3z" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>Stays in this page. Creators and the AI only learn whether an offer fits.</p>
+            </div>
+            <button type="submit" class="btn btn-primary full">Save the brief</button>
+          </form>
+          <p id="brief-status" class="status" role="status"></p>
+          <p id="budget-note" class="status muted"></p>
+        </aside>
+
+        <section id="assistant" class="assistant" aria-labelledby="assistant-heading">
+          <div class="assistant-head">
+            <h2 id="assistant-heading">Ask your campaign assistant</h2>
+            <p class="card-sub">Try: <button type="button" class="suggest" data-prompt="Which creator fits best for January 2027? Ask both creators.">Which creator fits best? Ask both.</button> <button type="button" class="suggest" data-prompt="Rank my shortlist and tell me which offer is the best value within my budget.">Rank my shortlist</button></p>
+          </div>
+          <p class="assistant-note">Messages and this page&rsquo;s data go to the AI provider you pick in the settings below. Each creator desk runs in this browser on your key and sees only the request shown on its card.</p>
+          <p id="assistant-status" class="status" role="status">Connecting the assistant… If this message stays, the assistant could not load. You can still use the page directly.</p>
+          <div id="agent-app">
+            <div data-ns-slot="header"></div>
+            <div class="assistant-panels">
+              <div data-ns-slot="chat"></div>
+              <div data-ns-slot="agents"></div>
+            </div>
+            <div data-ns-slot="settings"></div>
+          </div>
+        </section>
+      </div>
+    </section>
+
+    <section class="board" aria-labelledby="shortlist-heading">
+      <div class="wrap">
+        <div class="board-head">
+          <div>
+            <h2 id="shortlist-heading">Shortlist</h2>
+            <p class="card-sub">Ranked by fit first, then your budget, then cost per 1,000 views.</p>
+          </div>
+          <p id="best-value" class="best-note" role="status"></p>
+        </div>
+        <p id="shortlist-empty" class="empty">No offers yet. Ask the assistant to check the creators, and their offers will appear here.</p>
+        <div class="table-scroll">
+          <table id="shortlist">
+            <thead><tr><th scope="col">Creator</th><th scope="col">Package</th><th scope="col" class="num">Price</th><th scope="col">Week</th><th scope="col" class="num">Per 1k views</th><th scope="col">Fit</th><th scope="col">Budget</th><th scope="col"><span class="sr-only">Actions</span></th></tr></thead>
+            <tbody></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <section class="creators" aria-labelledby="creators-heading">
+      <div class="wrap">
+        <h2 id="creators-heading">Creator desks your assistant can ask</h2>
+        <p class="card-sub">Each creator publishes their own desk with live prices and open weeks. Send your request on the creator&rsquo;s page when you are ready.</p>
+        <ul id="creators" class="creator-list"></ul>
+      </div>
+    </section>
+
+    <section id="how" class="how" aria-labelledby="how-heading">
+      <div class="wrap">
+        <h2 id="how-heading">How it works</h2>
+        <ol class="steps">
+          <li><h3>Write one brief</h3><p>Product, category, month and audience. Set a budget only you can see.</p></li>
+          <li><h3>Approve each request</h3><p>A card shows exactly what goes to each creator&rsquo;s desk. Nothing leaves until you allow it.</p></li>
+          <li><h3>Compare and request</h3><p>Offers are ranked on one shortlist. Open the creator&rsquo;s page to send your request.</p></li>
+        </ol>
       </div>
     </section>
   </main>
 
-  <footer class="wrap muted">
-    <p>Brand Desk is open source (MIT). Agent network: <a href="brand_desk.network.json">brand_desk.network.json</a> · <a href="agent-manifest.json">agent-manifest.json</a></p>
+  <footer class="footer">
+    <div class="wrap footer-inner">
+      <p>Brand Desk is open source under MIT, built on the open agentic web.</p>
+      <p><a href="brand_desk.network.json">Agent network</a> <a href="agent-manifest.json">Manifest</a> <a href="https://github.com/phandinhson/creator-desk" rel="noopener">Source on GitHub</a></p>
+    </div>
   </footer>
 </body>
 </html>
