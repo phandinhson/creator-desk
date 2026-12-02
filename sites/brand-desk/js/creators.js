@@ -1,6 +1,5 @@
 // The creator desks this Brand Desk may ask, after the visitor agrees on a consent card.
-// For local testing each desk runs on its own host name (see the README). Before going
-// live, replace these with the desks' https addresses and rebuild.
+// These are the live https desks. To test against local copies instead, see the README.
 export const CREATORS = Object.freeze([
   {
     id: "hoc-cung-son",
@@ -8,8 +7,8 @@ export const CREATORS = Object.freeze([
     niche: "AI tools and tech tips for Vietnamese beginners",
     language: "Vietnamese",
     audience: "Mostly Vietnam, mostly men 25-34",
-    page: "http://localhost:8090/",
-    network: "http://localhost:8090/hoc_cung_son_desk",
+    page: "https://creator-desk-hoccungson.netlify.app/",
+    network: "https://creator-desk-hoccungson.netlify.app/hoc_cung_son_desk",
     tool: "hoc_cung_son_desk",
   },
   {
@@ -18,8 +17,8 @@ export const CREATORS = Object.freeze([
     niche: "Plain-English Bible explainers",
     language: "English",
     audience: "Mostly United States, mostly adults 65+",
-    page: "http://[::1]:8091/",
-    network: "http://[::1]:8091/simply_scripture_desk",
+    page: "https://creator-desk-simplyscripture.netlify.app/",
+    network: "https://creator-desk-simplyscripture.netlify.app/simply_scripture_desk",
     tool: "simply_scripture_desk",
   },
 ]);

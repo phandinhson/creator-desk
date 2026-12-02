@@ -22,8 +22,8 @@
     "byok_router": "https://api.otari.ai/api/v1"
   },
   "allowed_peers": [
-    "http://localhost:8090",
-    "http://[::1]:8091"
+    "https://creator-desk-hoccungson.netlify.app",
+    "https://creator-desk-simplyscripture.netlify.app"
   ],
   "peer_policy": {
     "mode": "closed",

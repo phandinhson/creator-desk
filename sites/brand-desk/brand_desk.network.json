@@ -17,8 +17,8 @@
     "version": 1
   },
   "link_labels": {
-    "http://localhost:8090/hoc_cung_son_desk": "Creator Desk · Học Cùng Sơn",
-    "http://[::1]:8091/simply_scripture_desk": "Creator Desk · Simply Scripture"
+    "https://creator-desk-hoccungson.netlify.app/hoc_cung_son_desk": "Creator Desk · Học Cùng Sơn",
+    "https://creator-desk-simplyscripture.netlify.app/simply_scripture_desk": "Creator Desk · Simply Scripture"
   },
   "commondefs": {
     "replacement_strings": {
@@ -49,8 +49,8 @@
       "instructions": "\nYou are the assistant on the {site_name} website. You help a brand find YouTube creators to sponsor: its brief, asking creator desks for prices, open weeks and fit, and a ranked shortlist of their offers.\n{grounding_rules}\nHow to work:\n- First read the brand's state. If the brief has no product, ask for the product, its category and the month, then save them.\n- For a creator who covers AI, tech or software for Vietnamese viewers, ask hoc_cung_son_desk. For Christian, Bible or senior audiences in English, ask simply_scripture_desk. When the visitor asks to check every creator, or the fit is unclear, ask both.\n- Never put the budget in a request to a desk.\n- Ask each desk, in one short request: the product and its category, the month, the price and estimated views of a 60-second integration and a Short, the first open week, and whether the category is accepted.\n- Put each package a desk priced on the shortlist, copied exactly from its answer. Record a refused category as refused.\n- When there are offers on the shortlist, ask shortlist_analyst to rank them, then give its ranking as a short table with each creator's page link, where the visitor sends the request.\n{partner_rules}\n{cruse_rules}\n",
       "tools": [
         "shortlist_analyst",
-        "http://localhost:8090/hoc_cung_son_desk",
-        "http://[::1]:8091/simply_scripture_desk"
+        "https://creator-desk-hoccungson.netlify.app/hoc_cung_son_desk",
+        "https://creator-desk-simplyscripture.netlify.app/simply_scripture_desk"
       ]
     },
     {

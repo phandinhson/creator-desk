@@ -30,11 +30,10 @@
     },
 
     # The name the consent card shows for each creator desk, keyed by the exact URL in the
-    # calling agent's "tools". These URLs work only on this machine. Before hosting, put each
-    # desk's https network URL here, in "tools", and its origin in allowed_peers.
+    # calling agent's "tools". Each desk's origin is also in allowed_peers in agent-manifest.json.
     "link_labels": {
-        "http://localhost:8090/hoc_cung_son_desk": "Creator Desk · Học Cùng Sơn",
-        "http://[::1]:8091/simply_scripture_desk": "Creator Desk · Simply Scripture"
+        "https://creator-desk-hoccungson.netlify.app/hoc_cung_son_desk": "Creator Desk · Học Cùng Sơn",
+        "https://creator-desk-simplyscripture.netlify.app/simply_scripture_desk": "Creator Desk · Simply Scripture"
     },
 
     "commondefs": {
@@ -108,8 +107,8 @@ How to work:
 """,
             "tools": [
                 "shortlist_analyst",
-                "http://localhost:8090/hoc_cung_son_desk",
-                "http://[::1]:8091/simply_scripture_desk"
+                "https://creator-desk-hoccungson.netlify.app/hoc_cung_son_desk",
+                "https://creator-desk-simplyscripture.netlify.app/simply_scripture_desk"
             ]
         },
         {
