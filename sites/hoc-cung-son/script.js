@@ -121,7 +121,7 @@ export class DeskPage {
     set("#stat-avg", state.stats.avg_views_per_video_lifetime.toLocaleString("en-US"));
     const nonSub = state.stats.watch_time_from_non_subscribers_pct;
     set("#stat-nonsub", typeof nonSub === "number" ? `${nonSub}%` : "–");
-    const nonSubCard = document.querySelector("#stat-nonsub")?.closest(".card");
+    const nonSubCard = document.querySelector("#stat-nonsub")?.closest(".stat, .card");
     if (nonSubCard && typeof nonSub !== "number") {
       nonSubCard.hidden = true;
     }
@@ -135,7 +135,35 @@ export class DeskPage {
     set("#disclosure", state.policy.disclosure);
     set("#creative-control", state.policy.creativeControl);
     set("#lead-time", `${state.policy.leadTimeDays} days`);
+    this.renderRateCard(state);
     this.fillForm(state);
+  }
+
+  /** The hero's rate card: every package with its price, and the first open week. */
+  renderRateCard(state) {
+    const list = document.querySelector("#rate-list");
+    if (list) {
+      list.replaceChildren(...state.packages.map((item) => {
+        const li = document.createElement("li");
+        const name = document.createElement("span");
+        name.textContent = item.name;
+        const price = document.createElement("b");
+        price.textContent = `$${item.price}`;
+        li.append(name, price);
+        return li;
+      }));
+    }
+    const next = state.weeks.find((week) => week.status === "open");
+    const nextEl = document.querySelector("#next-week");
+    if (nextEl) {
+      nextEl.textContent = next
+        ? new Date(`${next.weekStart}T00:00:00Z`).toLocaleDateString("en-US", { month: "short", day: "numeric", timeZone: "UTC" })
+        : "Fully booked";
+    }
+    const lead = document.querySelector("#rate-lead");
+    if (lead) {
+      lead.textContent = `${state.policy.leadTimeDays} days`;
+    }
   }
 
   audienceLines(audience) {
@@ -169,7 +197,7 @@ export class DeskPage {
     }
     body.replaceChildren(...packages.map((item) => {
       const row = document.createElement("tr");
-      for (const text of [item.name, `${item.price} ${item.currency}`, item.how]) {
+      for (const text of [item.name, `$${item.price}`, item.how]) {
         const cell = document.createElement("td");
         cell.textContent = text;
         row.append(cell);
@@ -187,7 +215,13 @@ export class DeskPage {
     grid.replaceChildren(...weeks.map((week) => {
       const item = document.createElement("li");
       item.className = `week week-${week.status}`;
-      item.textContent = `${week.weekStart} · ${labels[week.status]}`;
+      const date = document.createElement("span");
+      date.className = "week-date";
+      date.textContent = new Date(`${week.weekStart}T00:00:00Z`).toLocaleDateString("en-US", { month: "short", day: "numeric", timeZone: "UTC" });
+      const status = document.createElement("span");
+      status.className = "week-status";
+      status.textContent = labels[week.status];
+      item.append(date, status);
       return item;
     }));
   }
